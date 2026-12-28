@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+@theme {
+  --color-parchment: #fbf7f0;
+  --color-scroll: #f4ead8;
+  --color-scroll-deep: #e8d6b8;
+  --color-saffron: #d96b14;
+  --color-saffron-dark: #b45309;
+  --color-gold: #c8921a;
+  --color-gold-light: #f0cc6c;
+  --color-temple: #1f1712;
+  --color-sandalwood: #3d2c20;
+  --color-muted-ink: #6e5a49;
+  --color-vermilion: #9f2a1d;
+  --color-backwater: #0f6b63;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-indic: 'Noto Sans Telugu', 'Noto Sans Tamil', 'Noto Sans Malayalam', 'Noto Sans Kannada', system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #fbf7f0;
+  color: #1f1712;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-indic {
+  font-family:
+    'Noto Sans Telugu',
+    'Noto Sans Tamil',
+    'Noto Sans Malayalam',
+    'Noto Sans Kannada',
+    system-ui,
+    sans-serif;
+}
+
+/* Subtle sacred parchment pattern */
+.parchment-surface {
+  background-color: #f7efe0;
+  background-image:
+    radial-gradient(rgba(180, 130, 50, 0.08) 1px, transparent 0),
+    linear-gradient(180deg, rgba(255, 252, 245, 0.85) 0%, rgba(242, 229, 204, 0.72) 100%);
+  background-size: 20px 20px, 100% 100%;
+}
+
+.hero-glow {
+  background:
+    radial-gradient(circle at 18% 22%, rgba(217, 107, 20, 0.14), transparent 42%),
+    radial-gradient(circle at 82% 18%, rgba(200, 146, 26, 0.18), transparent 40%),
+    radial-gradient(circle at 60% 80%, rgba(15, 107, 99, 0.09), transparent 45%),
+    #fbf7f0;
+}
+
+.glass-panel {
+  background: rgba(255, 252, 246, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(200, 146, 26, 0.24);
+  box-shadow:
+    0 20px 50px -24px rgba(31, 23, 18, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.wax-seal-shadow {
+  box-shadow:
+    0 12px 24px -8px rgba(159, 42, 29, 0.45),
+    0 4px 10px -2px rgba(200, 146, 26, 0.35),
+    inset 0 2px 4px rgba(255, 232, 175, 0.45),
+    inset 0 -3px 6px rgba(92, 42, 12, 0.45);
+}
+
+.gold-shimmer {
+  background: linear-gradient(120deg, #b88212 0%, #f2cf6d 45%, #c8921a 60%, #9b6a0c 100%);
+  background-size: 200% auto;
+}
+
+@keyframes wave-bar {
+  0%, 100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-wave-bar {
+  animation: wave-bar 1.15s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes slow-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-slow-spin {
+  animation: slow-spin 1.4s linear infinite;
+}
+
+/* Custom Saffron range slider */
+input[type='range'].saffron-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #d96b14 0%, #c8921a 100%);
+  outline: none;
+}
+
+input[type='range'].saffron-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: #fffaf0;
+  border: 3px solid #d96b14;
+  box-shadow: 0 4px 12px rgba(217, 107, 20, 0.38);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+input[type='range'].saffron-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+input[type='range'].saffron-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: #fffaf0;
+  border: 3px solid #d96b14;
+  box-shadow: 0 4px 12px rgba(217, 107, 20, 0.38);
+  cursor: pointer;
+}
